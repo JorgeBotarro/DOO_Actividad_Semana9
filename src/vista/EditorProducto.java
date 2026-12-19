@@ -4,69 +4,51 @@ import data.Gestor;
 import model.Producto;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.Objects;
 
 public class EditorProducto extends Editor {
     Producto val;
 
-    JTextField nombreTxt;
-    JSpinner precioSpn;
-    JSpinner stockSpn;
-    JTextArea descripcionTxt;
+    JTextField nombreTxt = new JTextField();
+    JSpinner precioSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 0.1d));
+    JSpinner stockSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 1));
+    JTextArea descripcionTxt = new JTextArea();
 
     public EditorProducto(Producto val) {
-        super();
-
-        this.nombreTxt = new JTextField();
-        this.precioSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 0.1d));
-        this.stockSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 1));
-        this.descripcionTxt = new JTextArea();
-
         setVal(val);
+
+        addOkListener(_ -> {
+            try {
+                this.val.setNombre(nombreTxt.getText());
+                this.val.setPrecio((Double) precioSpn.getValue());
+                this.val.setStock((Integer) stockSpn.getValue());
+                this.val.setDescripcion(descripcionTxt.getText());
+
+                Gestor.replace(this.val);
+            } catch (Exception e) {
+                System.out.println("Error al guardar cambios: " + e.getMessage());
+            }
+        });
     }
 
     @Override
     protected void generarUI() {
-        removeAll();
-        invalidate();
-        repaint();
+        beginFrame();
 
+        this.topPnl.setVisible(val.getId() != 0);
         if (val.getId() == 0) {
-            setLayout(new BorderLayout());
-            JLabel msgLbl = new JLabel("Selecciona un Producto para editar...", SwingConstants.CENTER);
-            msgLbl.setFont(msgLbl.getFont().deriveFont(Font.BOLD, 16));
-            add(msgLbl, BorderLayout.CENTER);
+            addBanner("Editor de Productos", "Selecciona un Producto para editar...");
         } else {
-            recargarDatos();
+            addTitle("ID: " + val.getId(), 16);
 
-            setLayout(new GridBagLayout());
-            GridBagConstraints c = new GridBagConstraints();
-            c.gridy = 0;
-
-            addTitle("ID: " + val.getId(), 16, c);
-
-            addSubEditor("Nombre", c, nombreTxt);
-            addSubEditor("Precio", c, precioSpn);
-            addSubEditor("Stock", c, stockSpn);
-            addSubEditor("Descripcion", c, descripcionTxt);
+            addSubEditor("Nombre", nombreTxt);
+            addSubEditor("Precio", precioSpn);
+            addSubEditor("Stock", stockSpn);
+            addSubEditor("Descripcion", descripcionTxt);
             descripcionTxt.setRows(4);
-
-            addButton("Guardar Cambios", c, _ -> {
-                try {
-                    this.val.setNombre(nombreTxt.getText());
-                    this.val.setPrecio((Double) precioSpn.getValue());
-                    this.val.setStock((Integer) stockSpn.getValue());
-                    this.val.setDescripcion(descripcionTxt.getText());
-
-                    Gestor.add(this.val);
-                } catch (Exception e) {
-                    System.out.println("Error al guardar cambios: " + e.getMessage());
-                }
-            });
         }
 
-        validate();
+        endFrame();
     }
 
     @Override
@@ -83,6 +65,7 @@ public class EditorProducto extends Editor {
 
     public void setVal(Producto v) {
         this.val = Objects.requireNonNullElseGet(v, Producto::new);
+        recargarDatos();
         generarUI();
     }
 }

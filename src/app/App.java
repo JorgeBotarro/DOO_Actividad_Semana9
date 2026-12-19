@@ -101,7 +101,7 @@ public class App extends JFrame {
             tabs.addTab("Personas", generarPersonasPanel());
             tabs.addTab("Tarjetas", generarTarjetasPanel());
 
-            // tabs.setSelectedIndex(2);
+            tabs.setSelectedIndex(2);
         }
         add(tabs, BorderLayout.CENTER);
     }
@@ -134,6 +134,10 @@ public class App extends JFrame {
             ed.setVal(Objects.requireNonNullElseGet((Producto) list.getSelected(), Producto::new));
         });
 
+        ed.addCloseListener(_ -> {
+            list.clearSelection();
+        });
+
         return panel;
     }
 
@@ -156,6 +160,10 @@ public class App extends JFrame {
             ed.setVal(Objects.requireNonNullElseGet((Persona) list.getSelected(), Persona::new));
         });
 
+        ed.addCloseListener(_ -> {
+            list.clearSelection();
+        });
+
         return panel;
     }
 
@@ -174,6 +182,10 @@ public class App extends JFrame {
 
         list.addSelectionListener(() -> {
             ed.setVal(Objects.requireNonNullElseGet((Tarjeta) list.getSelected(), Tarjeta::new));
+        });
+        
+        ed.addCloseListener(_ -> {
+            list.clearSelection();
         });
 
         return panel;

@@ -5,14 +5,14 @@ import interfaces.Registrable;
 import utils.Impresora;
 
 public class Persona implements Registrable {
-    private Integer id = 0;
+    private Integer id;
     public String nombre;
     public String apellido;
     public Direccion direccion;
     public Rut rut;
 
     public Persona() {
-        this.id = 0;
+        setId(0);
         setNombre("?");
         setApellido("?");
         setDireccion(new Direccion());
@@ -20,6 +20,7 @@ public class Persona implements Registrable {
     }
 
     public Persona(String nombre, String apellido, Direccion direccion, Rut rut) {
+        setId(0);
         setNombre(nombre);
         setApellido(apellido);
         setDireccion(direccion);
@@ -27,11 +28,29 @@ public class Persona implements Registrable {
     }
 
     public Persona(Persona p) {
-        this.id = 0;
+        setId(p.id);
         setNombre(p.nombre);
         setApellido(p.apellido);
         setDireccion(p.direccion);
         setRut(p.rut);
+    }
+
+    @Override
+    public void registrar() {
+        Gestor.add(this);
+    }
+
+    @Override
+    public String datosParaMostrar(int indentacion) {
+        String datos = "";
+
+        datos += Impresora.rama(indentacion, 0, 4) + "Persona: [" + getId() + "]\n";
+        datos += Impresora.rama(indentacion + 1, 1, 4) + "Nombre: " + getNombre() + "\n";
+        datos += Impresora.rama(indentacion + 1, 2, 4) + "Apellido: " + getApellido() + "\n";
+        datos += getDireccion().datosParaMostrar(indentacion + 1);
+        datos += Impresora.rama(indentacion + 1, 4, 4) + "Rut: " + getRut().getRut() + "\n";
+
+        return datos;
     }
 
     @Override
@@ -40,21 +59,8 @@ public class Persona implements Registrable {
     }
 
     @Override
-    public void registrar() {
-        this.id = Gestor.add(this);
-    }
-
-    @Override
-    public String datosParaMostrar(int indentacion) {
-        String datos = "";
-
-        datos += Impresora.rama(indentacion, 0, 4) + "Persona: [" + getId() + "]\n";
-        datos += Impresora.rama(indentacion+1, 1, 4) + "Nombre: " + getNombre() + "\n";
-        datos += Impresora.rama(indentacion+1, 2, 4) + "Apellido: " + getApellido() + "\n";
-        datos += getDireccion().datosParaMostrar(indentacion+1);
-        datos += Impresora.rama(indentacion+1, 4, 4) + "Rut: " + getRut().getRut() + "\n";
-
-        return datos;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     @Override

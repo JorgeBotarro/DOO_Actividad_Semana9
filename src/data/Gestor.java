@@ -9,40 +9,45 @@ public class Gestor {
     private static final HashMap<Integer, Registrable> registros = new HashMap<>();
     private static final List<Runnable> listeners = new ArrayList<>();
 
-    public static Integer add(Registrable reg) {
+    public static void add(Registrable reg) {
         if (reg.getId() != 0) {
-            if (registros.containsValue(reg)) {
-                for (Runnable l : listeners) {
-                    l.run();
-                }
-                return reg.getId();
-            }
+            throw new IllegalArgumentException("Agregando registrable con ID en uso");
         }
 
-        Integer id = curId++;
-        registros.put(id, reg);
-        {
-            for(Runnable l: listeners) {
+        reg.setId(++curId);
+        registros.put(reg.getId(), reg);
+        for (Runnable l : listeners) {
+            l.run();
+        }
+    }
+
+    public static void replace(Registrable reg) {
+        if (reg.getId() == 0) {
+            throw new IllegalArgumentException("Reemplazando registrable con ID nulo");
+        }
+
+        if (registros.containsKey(reg.getId())) {
+            registros.remove(reg.getId());
+            registros.put(reg.getId(), reg);
+
+            for (Runnable l : listeners) {
                 l.run();
             }
         }
-        return id;
     }
 
     public static Registrable get(Integer id) {
         return registros.get(id);
     }
 
-    public static Registrable remove(Integer id) {
+    public static void remove(Integer id) {
         Registrable r = registros.remove(id);
 
         if (r != null) {
-            for(Runnable l :  listeners) {
+            for (Runnable l : listeners) {
                 l.run();
             }
         }
-
-        return r;
     }
 
     public static void addListener(Runnable listener) {

@@ -1,11 +1,13 @@
 package interfaces;
 
 public interface Registrable {
-    public Integer getId();
-
     public void registrar();
 
     public String datosParaMostrar(int indentacion);
+
+    public Integer getId();
+
+    public void setId(Integer id);
 
     public String getResumen();
 }

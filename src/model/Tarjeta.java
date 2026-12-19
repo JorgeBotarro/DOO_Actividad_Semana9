@@ -15,6 +15,7 @@ public class Tarjeta implements Registrable {
     private static final Pattern regex = Pattern.compile("(?:4[0-9]{12}(?:[0-9]{3})?|(?:5[1-5][0-9]{2}|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\\d{3})\\d{11})$");
 
     public Tarjeta() {
+        setId(0);
         try {
             setNumero("4035948277509809");
         } catch (TarjetaNumeroInvalidoException _) {
@@ -22,12 +23,28 @@ public class Tarjeta implements Registrable {
     }
 
     public Tarjeta(String numero) throws TarjetaNumeroInvalidoException {
+        setId(0);
         setNumero(numero);
     }
 
     public Tarjeta(Tarjeta t) throws TarjetaNumeroInvalidoException {
-        this.id = 0;
+        setId(t.id);
         setNumero(t.getNumero());
+    }
+
+    @Override
+    public void registrar() {
+        Gestor.add(this);
+    }
+
+    @Override
+    public String datosParaMostrar(int indentacion) {
+        String datos = "";
+
+        datos += Impresora.rama(indentacion, 0, 1) + "Tarjeta: [" + getId() + "]\n";
+        datos += Impresora.rama(indentacion + 1, 1, 1) + "Numero: " + getNumero() + "\n";
+
+        return datos;
     }
 
     @Override
@@ -36,18 +53,8 @@ public class Tarjeta implements Registrable {
     }
 
     @Override
-    public void registrar() {
-        this.id = Gestor.add(this);
-    }
-
-    @Override
-    public String datosParaMostrar(int indentacion) {
-        String datos = "";
-
-        datos += Impresora.rama(indentacion, 0, 1) + "Tarjeta: [" + getId() + "]\n";
-        datos += Impresora.rama(indentacion+1, 1, 1) + "Numero: " + getNumero() + "\n";
-
-        return datos;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     @Override

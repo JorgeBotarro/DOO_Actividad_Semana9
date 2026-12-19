@@ -4,56 +4,41 @@ import data.Gestor;
 import model.Tarjeta;
 
 import javax.swing.*;
-import java.awt.*;
 import java.util.Objects;
 
 public class EditorTarjeta extends Editor {
     Tarjeta val;
 
-    JTextField numeroTxt;
+    JTextField numeroTxt = new JTextField();
 
     public EditorTarjeta(Tarjeta t) {
-        super();
-
-        this.numeroTxt = new JTextField();
-
         setVal(t);
+
+        addOkListener(_ -> {
+            try {
+                this.val.setNumero(numeroTxt.getText());
+
+                Gestor.replace(this.val);
+            } catch (Exception e) {
+                System.out.println("Error al guardar cambios: " + e.getMessage());
+            }
+        });
     }
 
     @Override
     protected void generarUI() {
-        removeAll();
-        invalidate();
-        repaint();
+        beginFrame();
 
+        this.topPnl.setVisible(val.getId() != 0);
         if (val.getId() == 0) {
-            setLayout(new BorderLayout());
-            JLabel msgLbl = new JLabel("Selecciona una Tarjeta para editar...", SwingConstants.CENTER);
-            msgLbl.setFont(msgLbl.getFont().deriveFont(Font.BOLD, 16));
-            add(msgLbl, BorderLayout.CENTER);
+            addBanner("Editor de Tarjetas", "Selecciona una Tarjeta para editar...");
         } else {
-            recargarDatos();
+            addTitle("ID: " + val.getId(), 16);
 
-            setLayout(new GridBagLayout());
-            GridBagConstraints c = new GridBagConstraints();
-            c.gridy = 0;
-
-            addTitle("ID: " + val.getId(), 16, c);
-
-            addSubEditor("Numero", c, numeroTxt);
-
-            addButton("Guardar Cambios", c, _ -> {
-                try {
-                    this.val.setNumero(numeroTxt.getText());
-
-                    Gestor.add(this.val);
-                } catch (Exception e) {
-                    System.out.println("Error al guardar cambios: " + e.getMessage());
-                }
-            });
+            addSubEditor("Numero", numeroTxt);
         }
 
-        validate();
+        endFrame();
     }
 
     @Override
@@ -67,6 +52,7 @@ public class EditorTarjeta extends Editor {
 
     public void setVal(Tarjeta v) {
         this.val = Objects.requireNonNullElseGet(v, Tarjeta::new);
+        recargarDatos();
         generarUI();
     }
 }

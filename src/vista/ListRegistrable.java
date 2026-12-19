@@ -99,4 +99,8 @@ public class ListRegistrable extends JPanel {
     public void addSelectionListener(Runnable listener) {
         selListeners.add(listener);
     }
+
+    public void clearSelection() {
+        list.clearSelection();
+    }
 }
