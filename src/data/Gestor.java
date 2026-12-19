@@ -11,7 +11,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
-/** Administra los registros, sus avisos de cambio y su almacenamiento. */
+/**
+ * Administra los registros, sus avisos de cambio y su almacenamiento.
+ */
 public class Gestor {
     private static final String rutaBackup = "src/resources/backup.txt";
 
@@ -19,7 +21,9 @@ public class Gestor {
     private static final HashMap<Integer, Registrable> registros = new HashMap<>();
     private static final List<Runnable> listeners = new ArrayList<>();
 
-    /** Agrega un registro nuevo y notifica el cambio a los observadores. */
+    /**
+     * Agrega un registro nuevo y notifica el cambio a los observadores.
+     */
     public static void add(Registrable reg) {
         if (reg.getId() != 0) {
             throw new IllegalArgumentException("Agregando registrable con ID en uso");
@@ -32,7 +36,9 @@ public class Gestor {
         }
     }
 
-    /** Reemplaza un registro existente y notifica el cambio. */
+    /**
+     * Reemplaza un registro existente y notifica el cambio.
+     */
     public static void replace(Registrable reg) {
         if (reg.getId() == 0) {
             throw new IllegalArgumentException("Reemplazando registrable con ID nulo");
@@ -48,12 +54,16 @@ public class Gestor {
         }
     }
 
-    /** Busca y devuelve un registro por su identificador. */
+    /**
+     * Busca y devuelve un registro por su identificador.
+     */
     public static Registrable get(Integer id) {
         return registros.get(id);
     }
 
-    /** Elimina el registro indicado y notifica si hubo un cambio. */
+    /**
+     * Elimina el registro indicado y notifica si hubo un cambio.
+     */
     public static void remove(Integer id) {
         Registrable r = registros.remove(id);
 
@@ -64,27 +74,37 @@ public class Gestor {
         }
     }
 
-    /** Añade una acción que se ejecuta cuando cambian los registros. */
+    /**
+     * Añade una acción que se ejecuta cuando cambian los registros.
+     */
     public static void addListener(Runnable listener) {
         listeners.add(listener);
     }
 
-    /** Retira una acción de las notificaciones de cambios. */
+    /**
+     * Retira una acción de las notificaciones de cambios.
+     */
     public static void removeListener(Runnable listener) {
         listeners.remove(listener);
     }
 
-    /** Devuelve una vista de solo lectura de los registros actuales. */
+    /**
+     * Devuelve una vista de solo lectura de los registros actuales.
+     */
     public static Collection<Registrable> getView() {
         return Collections.unmodifiableCollection(registros.values());
     }
 
-    /** Devuelve un iterador sobre los registros actuales. */
+    /**
+     * Devuelve un iterador sobre los registros actuales.
+     */
     public static java.util.Iterator<Registrable> getAll() {
         return registros.values().iterator();
     }
 
-    /** Guarda los registros actuales en el archivo de respaldo. */
+    /**
+     * Guarda los registros actuales en el archivo de respaldo.
+     */
     public static void serializar() {
         System.out.println("Serializando...");
         try {
@@ -99,7 +119,9 @@ public class Gestor {
         System.out.println("Serializado.");
     }
 
-    /** Carga los registros desde el respaldo o crea datos de prueba. */
+    /**
+     * Carga los registros desde el respaldo o crea datos de prueba.
+     */
     public static void deserializar() {
         if (!Files.exists(Path.of(rutaBackup))) {
             System.out.println("Backup no encontrado. Generando datos de prueba...");
@@ -154,6 +176,9 @@ public class Gestor {
 
                 if (reg != null) {
                     registros.put(reg.getId(), reg);
+                    if (curId < reg.getId()) {
+                        curId = reg.getId() + 1;
+                    }
                 }
             }
         } catch (Exception e) {
@@ -162,7 +187,9 @@ public class Gestor {
         System.out.println("Deserializado.");
     }
 
-    /** Crea registros de ejemplo para iniciar la aplicación sin respaldo. */
+    /**
+     * Crea registros de ejemplo para iniciar la aplicación sin respaldo.
+     */
     private static void generarDatosDePrueba() {
         try {
             Producto pr1 = new Producto("Prod1", 123.4d, 6, "Descripcion de Prod1");
