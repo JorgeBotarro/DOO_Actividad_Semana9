@@ -26,9 +26,7 @@ public class EditorTarjeta extends Editor {
     }
 
     @Override
-    protected void generarUI() {
-        beginFrame();
-
+    protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
         if (val.getId() == 0) {
             addBanner("Editor de Tarjetas", "Selecciona una Tarjeta para editar...");
@@ -37,8 +35,6 @@ public class EditorTarjeta extends Editor {
 
             addSubEditor("Numero", numeroTxt);
         }
-
-        endFrame();
     }
 
     @Override
@@ -53,6 +49,6 @@ public class EditorTarjeta extends Editor {
     public void setVal(Tarjeta v) {
         this.val = Objects.requireNonNullElseGet(v, Tarjeta::new);
         recargarDatos();
-        generarUI();
+        regenerarUI();
     }
 }

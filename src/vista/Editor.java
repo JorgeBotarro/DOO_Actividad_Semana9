@@ -41,20 +41,22 @@ public class Editor extends JPanel {
         this.c.gridy = 0;
     }
 
+    protected void frame() {
+        addBanner("Implementa frame()", "para reemplazar este banner por defecto...");
+    }
+
     protected void endFrame() {
         this.panel.validate();
     }
 
-    protected void generarUI() {
+    protected void regenerarUI() {
         beginFrame();
-
-        addBanner("Implementa generarUI()", "para reemplazar este banner por defecto... ademas recuerda llamar beginFrame() y endFrame()");
-
+        frame();
         endFrame();
     }
 
     protected void recargarDatos() {
-        System.out.println("@Override este metodo en la subclase");
+        System.out.println("@Override este método en la subclase");
     }
 
     protected void addBanner(String title, String msg) {

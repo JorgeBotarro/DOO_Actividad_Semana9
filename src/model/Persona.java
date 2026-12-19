@@ -64,8 +64,13 @@ public class Persona implements Registrable {
     }
 
     @Override
+    public String getEmoji() {
+        return "\uD83E\uDDD1";
+    }
+
+    @Override
     public String getResumen() {
-        return getNombre() + " " + getApellido();
+        return getEmoji() + " " + getNombre() + " " + getApellido();
     }
 
     public String getNombre() {

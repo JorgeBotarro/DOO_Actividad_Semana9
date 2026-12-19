@@ -9,6 +9,7 @@ import vista.EditorTarjeta;
 import vista.ListRegistrable;
 
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicComboBoxRenderer;
 import java.awt.*;
 import java.util.Objects;
 
@@ -40,13 +41,13 @@ public class App extends JFrame {
 
             Persona p1 = new Persona("Jorge1", "Botarro1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 68), new Rut("19.357.933-7"));
             Persona p2 = new Persona("Jorge2", "Botarro2", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 69), new Rut("19.357.933-7"));
-            Persona p3 = new Persona("Jorge3", "Botarro3", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 70), new Rut("19.357.933-7"));
-            Persona p4 = new Persona("Jorge4", "Botarro4", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 71), new Rut("19.357.933-7"));
+            Empleado em1 = new Empleado("Empleado", "Numero1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 70), new Rut("19.357.933-7"), "Finanzas");
+            Cliente cl1 = new Cliente("Cliente", "Numero1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 71), new Rut("19.357.933-7"), 4.0d);
 
             p1.registrar();
             p2.registrar();
-            p3.registrar();
-            p4.registrar();
+            em1.registrar();
+            cl1.registrar();
 
             Tarjeta t1 = new Tarjeta();
             Tarjeta t2 = new Tarjeta();
@@ -146,11 +147,52 @@ public class App extends JFrame {
         panel.setLayout(new BorderLayout(4, 4));
         panel.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
 
-        Persona template = new Persona();
-        template.setNombre("Nueva");
-        template.setApellido("Persona");
-        ListRegistrable list = new ListRegistrable(template, personaModel);
-        panel.add(list, BorderLayout.WEST);
+        JPanel sidePnl = new JPanel();
+        sidePnl.setLayout(new BorderLayout(4, 4));
+
+        // Subclass selector
+        Persona[] templates = {
+                new Persona(),
+                new Cliente(),
+                new Empleado(),
+        };
+        templates[0].setNombre("Persona");
+        templates[0].setApellido(" ");
+        templates[1].setNombre("Cliente");
+        templates[1].setApellido(" ");
+        templates[2].setNombre("Empleado");
+        templates[2].setApellido(" ");
+
+        ListRegistrable list = new ListRegistrable(templates[0], personaModel);
+        sidePnl.add(list, BorderLayout.CENTER);
+
+        JComboBox<Persona> comboBox = new JComboBox<>();
+        for (Persona s : templates) {
+            comboBox.addItem(s);
+        }
+        comboBox.setSelectedIndex(0);
+        comboBox.setEditable(false);
+        comboBox.addActionListener(e -> {
+            if (e.getSource() == comboBox) {
+                Persona p = (Persona) comboBox.getSelectedItem();
+                if (p != null) {
+                    list.setTemplate(p);
+                }
+            }
+        });
+        comboBox.setRenderer(new BasicComboBoxRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (c instanceof JLabel) {
+                    ((JLabel) c).setText(((Persona) value).getResumen());
+                }
+                return c;
+            }
+        });
+        sidePnl.add(comboBox, BorderLayout.SOUTH);
+
+        panel.add(sidePnl, BorderLayout.WEST);
 
         EditorPersona ed = new EditorPersona(new Persona());
         JScrollPane edScr = new JScrollPane(ed);
@@ -183,7 +225,7 @@ public class App extends JFrame {
         list.addSelectionListener(() -> {
             ed.setVal(Objects.requireNonNullElseGet((Tarjeta) list.getSelected(), Tarjeta::new));
         });
-        
+
         ed.addCloseListener(_ -> {
             list.clearSelection();
         });

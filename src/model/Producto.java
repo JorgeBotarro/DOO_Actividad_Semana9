@@ -64,8 +64,13 @@ public class Producto implements Registrable {
     }
 
     @Override
+    public String getEmoji() {
+        return "\uD83D\uDCE6";
+    }
+
+    @Override
     public String getResumen() {
-        return getNombre() + " (" + getStock() + ")";
+        return getEmoji() + " " + getNombre() + " (" + getStock() + ")";
     }
 
     public String getNombre() {

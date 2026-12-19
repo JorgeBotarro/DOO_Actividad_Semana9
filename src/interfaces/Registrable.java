@@ -9,5 +9,7 @@ public interface Registrable {
 
     public void setId(Integer id);
 
+    public String getEmoji();
+
     public String getResumen();
 }

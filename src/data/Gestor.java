@@ -51,7 +51,6 @@ public class Gestor {
     }
 
     public static void addListener(Runnable listener) {
-        System.out.println("Agregando listener!");
         listeners.add(listener);
     }
 

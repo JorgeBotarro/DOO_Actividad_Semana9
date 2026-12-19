@@ -58,8 +58,13 @@ public class Tarjeta implements Registrable {
     }
 
     @Override
+    public String getEmoji() {
+        return "\uD83D\uDCB3";
+    }
+
+    @Override
     public String getResumen() {
-        return getNumero();
+        return getEmoji() + " " + getNumero();
     }
 
     public String getNumero() {

@@ -32,9 +32,7 @@ public class EditorProducto extends Editor {
     }
 
     @Override
-    protected void generarUI() {
-        beginFrame();
-
+    protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
         if (val.getId() == 0) {
             addBanner("Editor de Productos", "Selecciona un Producto para editar...");
@@ -47,8 +45,6 @@ public class EditorProducto extends Editor {
             addSubEditor("Descripcion", descripcionTxt);
             descripcionTxt.setRows(4);
         }
-
-        endFrame();
     }
 
     @Override
@@ -66,6 +62,6 @@ public class EditorProducto extends Editor {
     public void setVal(Producto v) {
         this.val = Objects.requireNonNullElseGet(v, Producto::new);
         recargarDatos();
-        generarUI();
+        regenerarUI();
     }
 }

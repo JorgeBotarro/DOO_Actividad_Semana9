@@ -1,6 +1,8 @@
 package vista;
 
 import data.Gestor;
+import model.Cliente;
+import model.Empleado;
 import model.Persona;
 
 import javax.swing.*;
@@ -17,6 +19,10 @@ public class EditorPersona extends Editor {
     JTextField direccionCalleTxt = new JTextField();
     JSpinner direccionNumeroSpn = new JSpinner(new SpinnerNumberModel(1, 1, null, 1));
     JTextField rutTxt = new JTextField();
+    // Subclase Cliente
+    JSpinner clMesesSubscritoSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 1));
+    // Subclase Empleado
+    JTextField emEspecialidadTxt = new JTextField();
 
     public EditorPersona(Persona p) {
         setVal(p);
@@ -40,9 +46,7 @@ public class EditorPersona extends Editor {
     }
 
     @Override
-    protected void generarUI() {
-        beginFrame();
-
+    protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
         if (val.getId() == 0) {
             addBanner("Editor de Personas", "Selecciona una Persona para editar...");
@@ -57,9 +61,13 @@ public class EditorPersona extends Editor {
             addSubEditor("Calle", direccionCalleTxt);
             addSubEditor("Nº Casa", direccionNumeroSpn);
             addSubEditor("Rut", rutTxt);
-        }
 
-        endFrame();
+            if (this.val instanceof Cliente sc) {
+                addSubEditor("Meses Subscrito", clMesesSubscritoSpn);
+            } else if (this.val instanceof Empleado sc) {
+                addSubEditor("Especialidad", emEspecialidadTxt);
+            }
+        }
     }
 
     @Override
@@ -72,6 +80,12 @@ public class EditorPersona extends Editor {
         direccionCalleTxt.setText(val.getDireccion().getCalle());
         direccionNumeroSpn.setValue(val.getDireccion().getNumero());
         rutTxt.setText(val.getRut().getRut());
+
+        if (this.val instanceof Cliente sc) {
+            clMesesSubscritoSpn.setValue(sc.getMesesSubscrito());
+        } else if (this.val instanceof Empleado sc) {
+            emEspecialidadTxt.setText(sc.getEspecialidad());
+        }
     }
 
     public Persona getVal() {
@@ -81,6 +95,6 @@ public class EditorPersona extends Editor {
     public void setVal(Persona v) {
         this.val = Objects.requireNonNullElseGet(v, Persona::new);
         recargarDatos();
-        generarUI();
+        regenerarUI();
     }
 }
