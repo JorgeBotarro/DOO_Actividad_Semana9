@@ -53,7 +53,9 @@ git clone https://github.com/JorgeBotarro/DOO_Actividad_Semana9.git
 
 ---
 
-[**Repositorio GitHub**](https://github.com/JorgeBotarro/DOO_Actividad_Semana9) | **Fecha de entrega:** 20/12/2026
+[**Repositorio GitHub**](https://github.com/JorgeBotarro/DOO_Actividad_Semana9) | [**Video
+Explicativo**](https://youtu.be/1pFRS2nVyBg) | **Fecha de
+entrega:** 20/12/2026
 
 ---
 
