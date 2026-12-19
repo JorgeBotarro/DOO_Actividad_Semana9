@@ -33,8 +33,31 @@ public class Tarjeta implements Registrable {
     }
 
     @Override
+    public Registrable deserializar(String[] partes) {
+        if (partes.length < 3) {
+            throw new IllegalArgumentException("Faltan partes para Tarjeta");
+        }
+
+        try {
+            setId(Integer.parseInt(partes[1]));
+            setNumero(partes[2]);
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+
+        return this;
+    }
+
+    @Override
     public void registrar() {
         Gestor.add(this);
+    }
+
+    @Override
+    public String getSerializado() {
+        String datos = getId() + "|";
+        datos += getNumero() + "|";
+        return datos;
     }
 
     @Override

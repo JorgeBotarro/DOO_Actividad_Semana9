@@ -41,6 +41,35 @@ public class Producto implements Registrable {
     }
 
     @Override
+    public Registrable deserializar(String[] partes) {
+        if (partes.length < 5) {
+            throw new IllegalArgumentException("Faltan partes para Producto");
+        }
+
+        try {
+            setId(Integer.parseInt(partes[1]));
+            setNombre(partes[2]);
+            setPrecio(Double.parseDouble(partes[3]));
+            setStock(Integer.parseInt(partes[4]));
+            setDescripcion(partes[5]);
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+
+        return this;
+    }
+
+    @Override
+    public String getSerializado() {
+        String datos = getId() + "|";
+        datos += getNombre() + "|";
+        datos += getPrecio() + "|";
+        datos += getStock() + "|";
+        datos += getDescripcion() + "|";
+        return datos;
+    }
+
+    @Override
     public String datosParaMostrar(int indentacion) {
         String datos = "";
 

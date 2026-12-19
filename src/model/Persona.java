@@ -41,6 +41,35 @@ public class Persona implements Registrable {
     }
 
     @Override
+    public Registrable deserializar(String[] partes) {
+        if (partes.length < 6) {
+            throw new IllegalArgumentException("Faltan partes para Persona");
+        }
+
+        try {
+            setId(Integer.parseInt(partes[1]));
+            setNombre(partes[2]);
+            setApellido(partes[3]);
+            this.direccion.deserializar(partes[4].split(";"));
+            setRut(new Rut(partes[5]));
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+
+        return this;
+    }
+
+    @Override
+    public String getSerializado() {
+        String datos = getId() + "|";
+        datos += getNombre() + "|";
+        datos += getApellido() + "|";
+        datos += getDireccion().getSerializado();
+        datos += getRut().getSerializado();
+        return datos;
+    }
+
+    @Override
     public String datosParaMostrar(int indentacion) {
         String datos = "";
 

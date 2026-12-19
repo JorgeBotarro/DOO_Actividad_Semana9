@@ -28,44 +28,6 @@ public class App extends JFrame {
         });
         Gestor.deserializar();
 
-        // Test things...
-
-        try {
-            Producto pr1 = new Producto("Prod1", 123.4d, 6, "Descripcion de Prod1");
-            Producto pr2 = new Producto("Prod2", 234.5d, 7, "Descripcion de Prod2");
-            Producto pr3 = new Producto("Prod3", 345.6d, 8, "Descripcion de Prod3");
-
-            pr1.registrar();
-            pr2.registrar();
-            pr3.registrar();
-
-            Persona p1 = new Persona("Jorge1", "Botarro1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 68), new Rut("19.357.933-7"));
-            Persona p2 = new Persona("Jorge2", "Botarro2", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 69), new Rut("19.357.933-7"));
-            Empleado em1 = new Empleado("Empleado", "Numero1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 70), new Rut("19.357.933-7"), "Finanzas");
-            Cliente cl1 = new Cliente("Cliente", "Numero1", new Direccion("Valparaiso", "Valparaiso", "Valparaiso", "Etchegaray", 71), new Rut("19.357.933-7"), 4.0d);
-
-            p1.registrar();
-            p2.registrar();
-            em1.registrar();
-            cl1.registrar();
-
-            Tarjeta t1 = new Tarjeta();
-            Tarjeta t2 = new Tarjeta();
-            Tarjeta t3 = new Tarjeta();
-
-            t1.registrar();
-            t2.registrar();
-            t3.registrar();
-
-            for (Registrable r : Gestor.getView()) {
-                System.out.print(r.datosParaMostrar(0));
-            }
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        // Done.
-
         Runnable resetModel = () -> {
             this.productoModel.removeAllElements();
             this.personaModel.removeAllElements();

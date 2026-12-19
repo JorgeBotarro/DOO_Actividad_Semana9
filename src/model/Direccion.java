@@ -33,15 +33,43 @@ public class Direccion {
         setNumero(d.getNumero());
     }
 
+    public Direccion deserializar(String partes[]) {
+        if (partes.length < 4) {
+            throw new IllegalArgumentException("Faltan partes para Direccion");
+        }
+
+        try {
+            setRegion(partes[0]);
+            setComuna(partes[1]);
+            setCiudad(partes[2]);
+            setCalle(partes[3]);
+            setNumero(Integer.parseInt(partes[4]));
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+
+        return this;
+    }
+
+    public String getSerializado() {
+        String datos = "";
+        datos += getRegion() + ";";
+        datos += getComuna() + ";";
+        datos += getCiudad() + ";";
+        datos += getCalle() + ";";
+        datos += getNumero() + "|";
+        return datos;
+    }
+
     public String datosParaMostrar(int indentacion) {
         String datos = "";
 
         datos += Impresora.rama(indentacion, 0, 5) + "Direccion:\n";
-        datos += Impresora.rama(indentacion+1, 1, 5) + "Region: " + getRegion() + "\n";
-        datos += Impresora.rama(indentacion+1, 2, 5) + "Comuna: " + getComuna() + "\n";
-        datos += Impresora.rama(indentacion+1, 3, 5) + "Ciudad: " + getCiudad() + "\n";
-        datos += Impresora.rama(indentacion+1, 4, 5) + "Calle: " + getCalle() + "\n";
-        datos += Impresora.rama(indentacion+1, 5, 5) + "Numero: " + getNumero() + "\n";
+        datos += Impresora.rama(indentacion + 1, 1, 5) + "Region: " + getRegion() + "\n";
+        datos += Impresora.rama(indentacion + 1, 2, 5) + "Comuna: " + getComuna() + "\n";
+        datos += Impresora.rama(indentacion + 1, 3, 5) + "Ciudad: " + getCiudad() + "\n";
+        datos += Impresora.rama(indentacion + 1, 4, 5) + "Calle: " + getCalle() + "\n";
+        datos += Impresora.rama(indentacion + 1, 5, 5) + "Numero: " + getNumero() + "\n";
 
         return datos;
     }
@@ -51,7 +79,9 @@ public class Direccion {
     }
 
     public void setRegion(String region) {
-        if (!validarRegion(region)) { throw new  IllegalArgumentException("Region invalida"); }
+        if (!validarRegion(region)) {
+            throw new IllegalArgumentException("Region invalida");
+        }
         this.region = region;
     }
 
@@ -60,7 +90,9 @@ public class Direccion {
     }
 
     public void setComuna(String comuna) {
-        if (!validarComuna(comuna)) { throw new  IllegalArgumentException("Comuna invalida"); }
+        if (!validarComuna(comuna)) {
+            throw new IllegalArgumentException("Comuna invalida");
+        }
         this.comuna = comuna;
     }
 
@@ -69,7 +101,9 @@ public class Direccion {
     }
 
     public void setCiudad(String ciudad) {
-        if (!validarCiudad(ciudad)) { throw new  IllegalArgumentException("Ciudad invalida"); }
+        if (!validarCiudad(ciudad)) {
+            throw new IllegalArgumentException("Ciudad invalida");
+        }
         this.ciudad = ciudad;
     }
 
@@ -78,7 +112,9 @@ public class Direccion {
     }
 
     public void setCalle(String calle) {
-        if (!validarCalle(calle)) { throw new  IllegalArgumentException("Calle invalida"); }
+        if (!validarCalle(calle)) {
+            throw new IllegalArgumentException("Calle invalida");
+        }
         this.calle = calle;
     }
 
@@ -87,7 +123,9 @@ public class Direccion {
     }
 
     public void setNumero(int numero) {
-        if (!validarNumero(numero)) { throw new IllegalArgumentException("Numero de casa invalido"); }
+        if (!validarNumero(numero)) {
+            throw new IllegalArgumentException("Numero de casa invalido");
+        }
         this.numero = numero;
     }
 

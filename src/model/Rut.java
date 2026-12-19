@@ -24,6 +24,12 @@ public class Rut {
         setRut(r.getRut());
     }
 
+    public String getSerializado() {
+        String datos = "";
+        datos += getRut() + "|";
+        return datos;
+    }
+
     public String getRut() {
         return rut;
     }

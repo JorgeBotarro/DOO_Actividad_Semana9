@@ -1,5 +1,6 @@
 package model;
 
+import interfaces.Registrable;
 import utils.Impresora;
 
 public class Empleado extends Persona {
@@ -31,6 +32,29 @@ public class Empleado extends Persona {
     public Empleado(String nombre, String apellido, Direccion direccion, Rut rut, String especialidad) {
         super(nombre, apellido, direccion, rut);
         setEspecialidad(especialidad);
+    }
+
+    @Override
+    public Registrable deserializar(String[] partes) {
+        super.deserializar(partes);
+        if (partes.length < 7) {
+            throw new IllegalArgumentException("Faltan partes para Cliente");
+        }
+
+        try {
+            setEspecialidad(partes[6]);
+        } catch (Exception e) {
+            throw new IllegalArgumentException(e.getMessage());
+        }
+
+        return this;
+    }
+
+    @Override
+    public String getSerializado() {
+        String datos = super.getSerializado();
+        datos += getEspecialidad() + "|";
+        return datos;
     }
 
     @Override
