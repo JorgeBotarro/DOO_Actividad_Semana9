@@ -1,0 +1,10 @@
+model.Producto|2|Prod1|123.4|6|Descripcion de Prod1|
+model.Producto|3|Prod2|234.5|7|Descripcion de Prod2|
+model.Producto|4|Prod3|345.6|8|Descripcion de Prod3|
+model.Persona|5|Jorge1|Botarro1|Valparaiso;Valparaiso;Valparaiso;Etchegaray;68|19.357.933-7|
+model.Persona|6|Jorge2|Botarro2|Valparaiso;Valparaiso;Valparaiso;Etchegaray;69|19.357.933-7|
+model.Empleado|7|Empleado|Numero1|Valparaiso;Valparaiso;Valparaiso;Etchegaray;70|19.357.933-7|Finanzas|
+model.Cliente|8|Cliente|Numero1|Valparaiso;Valparaiso;Valparaiso;Etchegaray;71|19.357.933-7|4.0|
+model.Tarjeta|9|4035948277509809|
+model.Tarjeta|10|4035948277509809|
+model.Tarjeta|11|4035948277509809|
