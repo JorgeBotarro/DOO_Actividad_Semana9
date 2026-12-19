@@ -1,0 +1,106 @@
+package model;
+
+import data.Gestor;
+import interfaces.Registrable;
+import utils.Impresora;
+
+public class Persona implements Registrable {
+    private Integer id = 0;
+    public String nombre;
+    public String apellido;
+    public Direccion direccion;
+    public Rut rut;
+
+    public Persona() {
+        this.id = 0;
+        setNombre("?");
+        setApellido("?");
+        setDireccion(new Direccion());
+        setRut(new Rut());
+    }
+
+    public Persona(String nombre, String apellido, Direccion direccion, Rut rut) {
+        setNombre(nombre);
+        setApellido(apellido);
+        setDireccion(direccion);
+        setRut(rut);
+    }
+
+    public Persona(Persona p) {
+        this.id = 0;
+        setNombre(p.nombre);
+        setApellido(p.apellido);
+        setDireccion(p.direccion);
+        setRut(p.rut);
+    }
+
+    @Override
+    public Integer getId() {
+        return id;
+    }
+
+    @Override
+    public void registrar() {
+        this.id = Gestor.add(this);
+    }
+
+    @Override
+    public String datosParaMostrar(int indentacion) {
+        String datos = "";
+
+        datos += Impresora.rama(indentacion, 0, 4) + "Persona: [" + getId() + "]\n";
+        datos += Impresora.rama(indentacion+1, 1, 4) + "Nombre: " + getNombre() + "\n";
+        datos += Impresora.rama(indentacion+1, 2, 4) + "Apellido: " + getApellido() + "\n";
+        datos += getDireccion().datosParaMostrar(indentacion+1);
+        datos += Impresora.rama(indentacion+1, 4, 4) + "Rut: " + getRut().getRut() + "\n";
+
+        return datos;
+    }
+
+    @Override
+    public String getResumen() {
+        return getNombre() + " " + getApellido();
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
+    }
+
+    public Direccion getDireccion() {
+        return direccion;
+    }
+
+    public void setDireccion(Direccion direccion) {
+        this.direccion = direccion;
+    }
+
+    public Rut getRut() {
+        return rut;
+    }
+
+    public void setRut(Rut rut) {
+        this.rut = rut;
+    }
+
+    @Override
+    public String toString() {
+        return "Persona{" +
+                "nombre='" + nombre + '\'' +
+                ", apellido='" + apellido + '\'' +
+                ", direccion=" + direccion +
+                ", rut=" + rut +
+                '}';
+    }
+}
