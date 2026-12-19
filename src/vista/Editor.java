@@ -4,6 +4,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/** Panel base que organiza controles y acciones de los editores. */
 public class Editor extends JPanel {
     protected JPanel panel = new JPanel();
     protected GridBagConstraints c = new GridBagConstraints();
@@ -12,6 +13,7 @@ public class Editor extends JPanel {
     protected JButton closeBtn = new JButton("❌");
     protected JButton okBtn = new JButton("✅");
 
+    /** Inicializa la estructura común de un editor. */
     public Editor() {
         setLayout(new BorderLayout());
         add(panel, BorderLayout.CENTER);
@@ -29,6 +31,7 @@ public class Editor extends JPanel {
         add(topPnl, BorderLayout.NORTH);
     }
 
+    /** Limpia el contenido y prepara el diseño del formulario. */
     protected void beginFrame() {
         this.panel.removeAll();
         this.panel.invalidate();
@@ -41,24 +44,29 @@ public class Editor extends JPanel {
         this.c.gridy = 0;
     }
 
+    /** Añade el contenido predeterminado del formulario. */
     protected void frame() {
         addBanner("Implementa frame()", "para reemplazar este banner por defecto...");
     }
 
+    /** Finaliza la actualización del contenido del formulario. */
     protected void endFrame() {
         this.panel.validate();
     }
 
+    /** Reconstruye la interfaz usando los métodos de preparación y diseño. */
     protected void regenerarUI() {
         beginFrame();
         frame();
         endFrame();
     }
 
+    /** Recarga los datos mostrados; las subclases definen su comportamiento. */
     protected void recargarDatos() {
         System.out.println("@Override este método en la subclase");
     }
 
+    /** Añade un título y un mensaje informativo al formulario. */
     protected void addBanner(String title, String msg) {
         this.c.gridwidth = 2;
 
@@ -75,6 +83,7 @@ public class Editor extends JPanel {
         ++this.c.gridy;
     }
 
+    /** Añade un título centrado al formulario. */
     protected void addTitle(String title, int size) {
         this.c.gridwidth = 2;
 
@@ -87,6 +96,7 @@ public class Editor extends JPanel {
         ++this.c.gridy;
     }
 
+    /** Añade un botón al formulario y enlaza su acción. */
     protected void addButton(String label, ActionListener onClick) {
         this.c.gridwidth = 2;
 
@@ -99,6 +109,7 @@ public class Editor extends JPanel {
         ++this.c.gridy;
     }
 
+    /** Añade una etiqueta y un componente al formulario. */
     protected void addSubEditor(String label, JComponent comp) {
         this.c.gridwidth = 1;
 
@@ -114,16 +125,19 @@ public class Editor extends JPanel {
         ++this.c.gridy;
     }
 
+    /** Habilita el botón de cierre y registra su acción. */
     public void addCloseListener(ActionListener l) {
         closeBtn.setEnabled(true);
         closeBtn.addActionListener(l);
     }
 
+    /** Habilita el botón de confirmación y registra su acción. */
     public void addOkListener(ActionListener l) {
         okBtn.setEnabled(true);
         okBtn.addActionListener(l);
     }
 
+    /** Devuelve el panel que contiene los controles del editor. */
     public JPanel getPanel() {
         return this.panel;
     }

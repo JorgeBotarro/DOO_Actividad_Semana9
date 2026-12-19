@@ -13,14 +13,17 @@ import javax.swing.plaf.basic.BasicComboBoxRenderer;
 import java.awt.*;
 import java.util.Objects;
 
+/** Ventana principal de la aplicación y sus paneles de gestión. */
 public class App extends JFrame {
     DefaultListModel<Registrable> personaModel = new DefaultListModel<>();
     DefaultListModel<Registrable> productoModel = new DefaultListModel<>();
     DefaultListModel<Registrable> tarjetaModel = new DefaultListModel<>();
 
+    /** Inicializa la ventana y carga los registros guardados. */
     public App() throws HeadlessException {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.addWindowListener(new java.awt.event.WindowAdapter() {
+            /** Guarda los registros antes de cerrar la ventana. */
             @Override
             public void windowClosing(java.awt.event.WindowEvent windowEvent) {
                 Gestor.serializar();
@@ -59,25 +62,16 @@ public class App extends JFrame {
         JTabbedPane tabs = new JTabbedPane(JTabbedPane.TOP);
         {
             // Vista de Registrables
-            tabs.addTab("Ordenes", generarOrdenesPanel());
             tabs.addTab("Productos", generarProductosPanel());
             tabs.addTab("Personas", generarPersonasPanel());
             tabs.addTab("Tarjetas", generarTarjetasPanel());
 
-            tabs.setSelectedIndex(2);
+            tabs.setSelectedIndex(1);
         }
         add(tabs, BorderLayout.CENTER);
     }
 
-    JPanel generarOrdenesPanel() {
-        JPanel panel = new JPanel();
-        {
-            JLabel title = new JLabel("Listado de Ordenes de Productos", JLabel.CENTER);
-            panel.add(title, BorderLayout.NORTH);
-        }
-        return panel;
-    }
-
+    /** Crea el panel para listar y editar productos. */
     JPanel generarProductosPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout(4, 4));
@@ -104,6 +98,7 @@ public class App extends JFrame {
         return panel;
     }
 
+    /** Crea el panel para listar y editar personas. */
     JPanel generarPersonasPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout(4, 4));
@@ -143,6 +138,7 @@ public class App extends JFrame {
             }
         });
         comboBox.setRenderer(new BasicComboBoxRenderer() {
+            /** Muestra el resumen de cada tipo de persona en la lista. */
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
                 Component c = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
@@ -171,6 +167,7 @@ public class App extends JFrame {
         return panel;
     }
 
+    /** Crea el panel para listar y editar tarjetas. */
     JPanel generarTarjetasPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BorderLayout(4, 4));

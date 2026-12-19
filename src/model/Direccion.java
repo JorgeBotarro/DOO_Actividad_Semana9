@@ -2,6 +2,7 @@ package model;
 
 import utils.Impresora;
 
+/** Agrupa los datos que componen una dirección. */
 public class Direccion {
     public String region;
     public String comuna;
@@ -9,6 +10,7 @@ public class Direccion {
     public String calle;
     public int numero;
 
+    /** Crea una dirección con valores predeterminados. */
     public Direccion() {
         setRegion("?");
         setComuna("?");
@@ -17,6 +19,7 @@ public class Direccion {
         setNumero(1234);
     }
 
+    /** Crea una dirección con los datos indicados. */
     public Direccion(String region, String comuna, String ciudad, String calle, int numero) throws IllegalArgumentException {
         setRegion(region);
         setComuna(comuna);
@@ -25,6 +28,7 @@ public class Direccion {
         setNumero(numero);
     }
 
+    /** Crea una copia de otra dirección. */
     public Direccion(Direccion d) {
         setRegion(d.getRegion());
         setComuna(d.getComuna());
@@ -33,6 +37,7 @@ public class Direccion {
         setNumero(d.getNumero());
     }
 
+    /** Restaura los datos de la dirección desde sus partes serializadas. */
     public Direccion deserializar(String partes[]) {
         if (partes.length < 4) {
             throw new IllegalArgumentException("Faltan partes para Direccion");
@@ -51,6 +56,7 @@ public class Direccion {
         return this;
     }
 
+    /** Devuelve los datos de la dirección en formato serializado. */
     public String getSerializado() {
         String datos = "";
         datos += getRegion() + ";";
@@ -61,6 +67,7 @@ public class Direccion {
         return datos;
     }
 
+    /** Devuelve la dirección en formato jerárquico. */
     public String datosParaMostrar(int indentacion) {
         String datos = "";
 
@@ -74,10 +81,12 @@ public class Direccion {
         return datos;
     }
 
+    /** Devuelve la región de la dirección. */
     public String getRegion() {
         return region;
     }
 
+    /** Actualiza la región si su valor es válido. */
     public void setRegion(String region) {
         if (!validarRegion(region)) {
             throw new IllegalArgumentException("Region invalida");
@@ -85,10 +94,12 @@ public class Direccion {
         this.region = region;
     }
 
+    /** Devuelve la comuna de la dirección. */
     public String getComuna() {
         return comuna;
     }
 
+    /** Actualiza la comuna si su valor es válido. */
     public void setComuna(String comuna) {
         if (!validarComuna(comuna)) {
             throw new IllegalArgumentException("Comuna invalida");
@@ -96,10 +107,12 @@ public class Direccion {
         this.comuna = comuna;
     }
 
+    /** Devuelve la ciudad de la dirección. */
     public String getCiudad() {
         return ciudad;
     }
 
+    /** Actualiza la ciudad si su valor es válido. */
     public void setCiudad(String ciudad) {
         if (!validarCiudad(ciudad)) {
             throw new IllegalArgumentException("Ciudad invalida");
@@ -107,10 +120,12 @@ public class Direccion {
         this.ciudad = ciudad;
     }
 
+    /** Devuelve la calle de la dirección. */
     public String getCalle() {
         return calle;
     }
 
+    /** Actualiza la calle si su valor es válido. */
     public void setCalle(String calle) {
         if (!validarCalle(calle)) {
             throw new IllegalArgumentException("Calle invalida");
@@ -118,10 +133,12 @@ public class Direccion {
         this.calle = calle;
     }
 
+    /** Devuelve el número de la dirección. */
     public int getNumero() {
         return numero;
     }
 
+    /** Actualiza el número si es válido. */
     public void setNumero(int numero) {
         if (!validarNumero(numero)) {
             throw new IllegalArgumentException("Numero de casa invalido");
@@ -129,26 +146,32 @@ public class Direccion {
         this.numero = numero;
     }
 
+    /** Comprueba que la región no esté vacía. */
     public static boolean validarRegion(String region) {
         return !region.isEmpty();
     }
 
+    /** Comprueba que la comuna no esté vacía. */
     public static boolean validarComuna(String comuna) {
         return !comuna.isEmpty();
     }
 
+    /** Comprueba que la ciudad no esté vacía. */
     public static boolean validarCiudad(String ciudad) {
         return !ciudad.isEmpty();
     }
 
+    /** Comprueba que la calle no esté vacía. */
     public static boolean validarCalle(String calle) {
         return !calle.isEmpty();
     }
 
+    /** Comprueba que el número de la dirección sea positivo. */
     public static boolean validarNumero(Integer numero) {
         return numero > 0;
     }
 
+    /** Devuelve una representación textual de la dirección. */
     @Override
     public String toString() {
         return "Direccion{" +

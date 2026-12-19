@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Muestra y permite gestionar una lista de elementos registrables. */
 public class ListRegistrable extends JPanel {
     Registrable template;
     JList<Registrable> list;
@@ -21,6 +22,7 @@ public class ListRegistrable extends JPanel {
     JButton addBtn;
     JButton removeBtn;
 
+    /** Crea la lista con una plantilla y un modelo de datos. */
     public ListRegistrable(Registrable template, ListModel<Registrable> model) {
         setModel(model);
 
@@ -65,6 +67,7 @@ public class ListRegistrable extends JPanel {
         });
     }
 
+    /** Cambia la plantilla usada para crear nuevos elementos. */
     public void setTemplate(Registrable template) {
         this.template = template;
 
@@ -100,26 +103,32 @@ public class ListRegistrable extends JPanel {
         });
     }
 
+    /** Asigna el modelo que contiene los elementos de la lista. */
     public void setModel(ListModel<Registrable> model) {
         this.model = model;
     }
 
+    /** Devuelve el elemento seleccionado en la lista. */
     public Registrable getSelected() {
         return list.getSelectedValue();
     }
 
+    /** Registra una acción que se ejecuta al agregar un elemento. */
     public void addAddListener(Runnable listener) {
         addListeners.add(listener);
     }
 
+    /** Registra una acción que se ejecuta al eliminar un elemento. */
     public void addRemoveListener(Runnable listener) {
         remListeners.add(listener);
     }
 
+    /** Registra una acción que se ejecuta al cambiar la selección. */
     public void addSelectionListener(Runnable listener) {
         selListeners.add(listener);
     }
 
+    /** Quita la selección actual de la lista. */
     public void clearSelection() {
         list.clearSelection();
     }

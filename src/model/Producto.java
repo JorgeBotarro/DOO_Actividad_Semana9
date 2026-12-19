@@ -4,6 +4,7 @@ import data.Gestor;
 import interfaces.Registrable;
 import utils.Impresora;
 
+/** Representa un producto que puede almacenarse en el gestor. */
 public class Producto implements Registrable {
     private Integer id;
     public String nombre;
@@ -11,6 +12,7 @@ public class Producto implements Registrable {
     public Integer stock;
     public String descripcion;
 
+    /** Crea un producto con valores predeterminados. */
     public Producto() {
         setId(0);
         setNombre("?");
@@ -19,6 +21,7 @@ public class Producto implements Registrable {
         setDescripcion("?");
     }
 
+    /** Crea un producto con los datos indicados. */
     public Producto(String nombre, Double precio, Integer stock, String descripcion) {
         setId(0);
         this.nombre = nombre;
@@ -27,6 +30,7 @@ public class Producto implements Registrable {
         this.descripcion = descripcion;
     }
 
+    /** Crea una copia de otro producto. */
     public Producto(Producto p) {
         setId(p.id);
         setNombre(p.getNombre());
@@ -35,11 +39,13 @@ public class Producto implements Registrable {
         setDescripcion(p.getDescripcion());
     }
 
+    /** Registra este producto en el gestor. */
     @Override
     public void registrar() {
         Gestor.add(this);
     }
 
+    /** Restaura los datos del producto desde sus partes serializadas. */
     @Override
     public Registrable deserializar(String[] partes) {
         if (partes.length < 5) {
@@ -59,6 +65,7 @@ public class Producto implements Registrable {
         return this;
     }
 
+    /** Devuelve los datos del producto en formato serializado. */
     @Override
     public String getSerializado() {
         String datos = getId() + "|";
@@ -69,6 +76,7 @@ public class Producto implements Registrable {
         return datos;
     }
 
+    /** Devuelve los datos del producto en formato jerárquico. */
     @Override
     public String datosParaMostrar(int indentacion) {
         String datos = "";
@@ -82,58 +90,71 @@ public class Producto implements Registrable {
         return datos;
     }
 
+    /** Devuelve el identificador del producto. */
     @Override
     public Integer getId() {
         return id;
     }
 
+    /** Asigna el identificador del producto. */
     @Override
     public void setId(Integer id) {
         this.id = id;
     }
 
+    /** Devuelve el emoji que identifica a los productos. */
     @Override
     public String getEmoji() {
         return "\uD83D\uDCE6";
     }
 
+    /** Devuelve un resumen breve del producto. */
     @Override
     public String getResumen() {
         return getEmoji() + " " + getNombre() + " (" + getStock() + ")";
     }
 
+    /** Devuelve el nombre del producto. */
     public String getNombre() {
         return nombre;
     }
 
+    /** Actualiza el nombre del producto. */
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
+    /** Devuelve el precio del producto. */
     public Double getPrecio() {
         return precio;
     }
 
+    /** Actualiza el precio del producto. */
     public void setPrecio(Double precio) {
         this.precio = precio;
     }
 
+    /** Devuelve las unidades disponibles del producto. */
     public Integer getStock() {
         return stock;
     }
 
+    /** Actualiza las unidades disponibles del producto. */
     public void setStock(Integer stock) {
         this.stock = stock;
     }
 
+    /** Devuelve la descripción del producto. */
     public String getDescripcion() {
         return descripcion;
     }
 
+    /** Actualiza la descripción del producto. */
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
 
+    /** Devuelve una representación textual del producto. */
     @Override
     public String toString() {
         return "Producto{" +

@@ -6,6 +6,7 @@ import model.Producto;
 import javax.swing.*;
 import java.util.Objects;
 
+/** Permite consultar y modificar los datos de un producto. */
 public class EditorProducto extends Editor {
     Producto val;
 
@@ -14,6 +15,7 @@ public class EditorProducto extends Editor {
     JSpinner stockSpn = new JSpinner(new SpinnerNumberModel(0, 0, null, 1));
     JTextArea descripcionTxt = new JTextArea();
 
+    /** Crea el editor y configura el guardado de los datos del producto. */
     public EditorProducto(Producto val) {
         setVal(val);
 
@@ -31,6 +33,7 @@ public class EditorProducto extends Editor {
         });
     }
 
+    /** Construye los controles para editar el producto seleccionado. */
     @Override
     protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
@@ -47,6 +50,7 @@ public class EditorProducto extends Editor {
         }
     }
 
+    /** Carga en los controles los datos del producto seleccionado. */
     @Override
     protected void recargarDatos() {
         nombreTxt.setText(val.getNombre());
@@ -55,10 +59,12 @@ public class EditorProducto extends Editor {
         descripcionTxt.setText(val.getDescripcion());
     }
 
+    /** Devuelve el producto que está editando el formulario. */
     public Producto getVal() {
         return val;
     }
 
+    /** Selecciona el producto y actualiza los controles del formulario. */
     public void setVal(Producto v) {
         this.val = Objects.requireNonNullElseGet(v, Producto::new);
         recargarDatos();

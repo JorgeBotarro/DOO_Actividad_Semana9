@@ -6,11 +6,13 @@ import model.Tarjeta;
 import javax.swing.*;
 import java.util.Objects;
 
+/** Permite consultar y modificar el número de una tarjeta. */
 public class EditorTarjeta extends Editor {
     Tarjeta val;
 
     JTextField numeroTxt = new JTextField();
 
+    /** Crea el editor y configura el guardado del número de tarjeta. */
     public EditorTarjeta(Tarjeta t) {
         setVal(t);
 
@@ -25,6 +27,7 @@ public class EditorTarjeta extends Editor {
         });
     }
 
+    /** Construye los controles para editar la tarjeta seleccionada. */
     @Override
     protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
@@ -37,15 +40,18 @@ public class EditorTarjeta extends Editor {
         }
     }
 
+    /** Carga en el control el número de la tarjeta seleccionada. */
     @Override
     protected void recargarDatos() {
         numeroTxt.setText(val.getNumero());
     }
 
+    /** Devuelve la tarjeta que está editando el formulario. */
     public Tarjeta getVal() {
         return val;
     }
 
+    /** Selecciona la tarjeta y actualiza los controles del formulario. */
     public void setVal(Tarjeta v) {
         this.val = Objects.requireNonNullElseGet(v, Tarjeta::new);
         recargarDatos();

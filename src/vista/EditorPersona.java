@@ -8,6 +8,7 @@ import model.Persona;
 import javax.swing.*;
 import java.util.Objects;
 
+/** Permite consultar y modificar los datos de una persona. */
 public class EditorPersona extends Editor {
     Persona val;
 
@@ -24,6 +25,7 @@ public class EditorPersona extends Editor {
     // Subclase Empleado
     JTextField emEspecialidadTxt = new JTextField();
 
+    /** Crea el editor y configura el guardado de los datos personales. */
     public EditorPersona(Persona p) {
         setVal(p);
 
@@ -45,6 +47,7 @@ public class EditorPersona extends Editor {
         });
     }
 
+    /** Construye los controles según el tipo de persona seleccionado. */
     @Override
     protected void frame() {
         this.topPnl.setVisible(val.getId() != 0);
@@ -70,6 +73,7 @@ public class EditorPersona extends Editor {
         }
     }
 
+    /** Carga en los controles los datos de la persona seleccionada. */
     @Override
     protected void recargarDatos() {
         nombreTxt.setText(val.getNombre());
@@ -88,10 +92,12 @@ public class EditorPersona extends Editor {
         }
     }
 
+    /** Devuelve la persona que está editando el formulario. */
     public Persona getVal() {
         return val;
     }
 
+    /** Selecciona la persona y actualiza los controles del formulario. */
     public void setVal(Persona v) {
         this.val = Objects.requireNonNullElseGet(v, Persona::new);
         recargarDatos();
